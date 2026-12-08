@@ -5,7 +5,7 @@ import streamlit.components.v1 as components
 
 st.set_page_config(page_title="Discrete Math Group 3", layout="wide")
 
-base_dir = Path(_file_).parent
+base_dir = Path(__file__).parent
 
 
 def image_to_data_uri(image_path: Path) -> str:
