@@ -21,25 +21,37 @@ Pada bagian ini pengguna bisa membaca isi dari web ini tuh apa bisa dikasih tuli
 Halaman "Team Profiles" berisis 3 anggota, dimana tiga anggota akan menampilkan foto, nama, student ID, kontribusi, dan "As" / sebagai apa si anggota ini.
 
 Student 1 
-foto : pake placeholder aja dulu
+foto : Maria Calia.jpeg
 Nama : Maria Caliafournov
 Student ID : 021202600025
-Kontribusi : mengembangkan
-sebagai : yang buat
+Kontribusi : DevOps & Project Manager / Team Leader
+sebagai : ✯⁠ Led the team by coordinating tasks and managing timelines.
+✯⁠ Oversaw the entire development workflow.
+Handled deployment using GitHub and Streamlit Community Cloud.
+✯⁠ Managed version control and repository structure.
+Ensured final deployment met project requirements.
 
 Student 2
-foto : pake placeholder aja dulu
+foto : Bintang Prabu.jpeg
 Nama : Bintang Prabu Ashar Setiawan
 Student ID : 021202600001
-Kontribusi : mengembangkan
-sebagai : yang buat
+Kontribusi : Quality Assurance (QA) & Finalize
+sebagai : ✯ Conducted thorough testing of all features to detect bugs, UI inconsistencies, and functionality issues.
+✯ Reported issues to the developers and verified fixes to ensure the system operated smoothly.
+✯Reviewed the entire web application for quality, completeness, and user experience before final submission.
+✯ Finalized all project components, including documentation, formatting, and the submission file.
+✯ Ensured that the deployed website and project report met academic standards and were error-free.
 
 Student 3
-foto : pake placeholder aja dulu
+foto : Gladys Gricelya.jpeg
 Nama : Gladys Gricelya Puanglangi
 Student ID : 021202600019
-Kontribusi : mengembangkan
-sebagai : yang buat
+Kontribusi : Back-End Developer & Full-Stack Develope
+sebagai : ✯ Developed the server-side logic and built the core functionalities required for the web application.
+✯ Designed and managed the data flow between the front-end and back-end components.
+✯ Implemented APIs and ensured proper communication between the user interface and the database.
+✯ Provided full-stack support by assisting with front-end integration and troubleshooting issues during development.
+✯ Ensured the overall performance, stability, and functionality of the system.
 
 ### 3. Graph Matrix App
 
@@ -168,10 +180,11 @@ Halaman "Java Route Finder" berisi :
 6. di sidebar, section paling bawah ada "Development Team" berisi nama-nama dan nim nya dengan pola :
 {nama} ({Student_ID}))
 contoh
-
 Development Team
 Bintang(0987654)
 Gladys(09754279)
 7. design ui nya mengikuti folder "ui-design"
+8. buat bagian team profiles yang foto dan gambarnya itu tolong bisa diubah mengikuti folder"foto-profile"
+9. buat bagian yang dibawah potho profile tolong di tambahkan sesuai yang sudah saya tulis dan kalau bisa dibuat rapih
 
 data Development Team diambil dari "Team Profiles"

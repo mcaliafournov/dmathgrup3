@@ -5,7 +5,7 @@ import streamlit.components.v1 as components
 
 st.set_page_config(page_title="Discrete Math Group 3", layout="wide")
 
-base_dir = Path(__file__).parent
+base_dir = Path(__file__).resolve().parent
 
 
 def image_to_data_uri(image_path: Path) -> str:
@@ -41,26 +41,27 @@ for rel_path in js_files:
     js_parts.append(file_path.read_text(encoding="utf-8"))
 js_combined = "\n".join(js_parts)
 
-# 3. Ubah seluruh referensi gambar WhatsApp di HTML/CSS/JS menjadi base64 data URI
-ui_design_dir = base_dir / "ui-design"
-if ui_design_dir.exists():
-  for img_file in ui_design_dir.iterdir():
-    if img_file.is_file() and img_file.suffix.lower() in {
-        ".jpg",
-        ".jpeg",
-        ".png",
-        ".webp",
-    }:
-      data_uri = image_to_data_uri(img_file)
-      rel_variants = [
-          f"ui-design/{img_file.name}",
-          f"./ui-design/{img_file.name}",
-          img_file.name,
-      ]
-      for variant in rel_variants:
-        html_content = html_content.replace(variant, data_uri)
-        css_content = css_content.replace(variant, data_uri)
-        js_combined = js_combined.replace(variant, data_uri)
+# 3. Ubah referensi gambar desain dan foto profil menjadi base64 data URI
+for asset_dir_name in ("ui-design", "foto-profile"):
+  asset_dir = base_dir / asset_dir_name
+  if asset_dir.exists():
+    for img_file in asset_dir.iterdir():
+      if img_file.is_file() and img_file.suffix.lower() in {
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+      }:
+        data_uri = image_to_data_uri(img_file)
+        rel_variants = [
+            f"{asset_dir_name}/{img_file.name}",
+            f"./{asset_dir_name}/{img_file.name}",
+            img_file.name,
+        ]
+        for variant in rel_variants:
+          html_content = html_content.replace(variant, data_uri)
+          css_content = css_content.replace(variant, data_uri)
+          js_combined = js_combined.replace(variant, data_uri)
 
 # 4. Sisipkan CSS dan JS ke HTML
 if css_content:
@@ -79,5 +80,26 @@ if js_combined.strip():
   else:
     html_content = html_content + f"\n<script>\n{js_combined}\n</script>"
 
+st.markdown(
+    """
+    <style>
+      [data-testid="stHeader"] { display: none; }
+      [data-testid="stToolbar"] { display: none; }
+      [data-testid="stMainBlockContainer"] {
+        max-width: 100%;
+        padding: 0;
+      }
+      .block-container {
+        padding: 0;
+        max-width: 100%;
+      }
+      iframe {
+        border: 0;
+      }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # 5. Tampilkan di Streamlit
-components.html(html_content, height=950, scrolling=True)
+components.html(html_content, height=1000, scrolling=True)
