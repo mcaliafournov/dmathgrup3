@@ -51,7 +51,7 @@ BRANCH = "main"
 photo_by_name = {}
 
 # a) Foto di folder ui-design & foto-profile
-for asset_dir_name in ("ui-design", "foto-profile"):
+for asset_dir_name in ("ui-design", "foto-profile", ""):
     asset_dir = base_dir / asset_dir_name
     if asset_dir.exists():
         for img_file in asset_dir.iterdir():
