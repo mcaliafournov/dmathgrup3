@@ -5,7 +5,7 @@
 const TEAM_MEMBERS = [
   {
     id: 1,
-    name: "Maria Caliafournoy",
+    name: "Maria Caliafournov",
     studentId: "021202600025",
     contribution: "<br><br>✯ Led the team by coordinating tasks and managing timelines.<br>✯ Oversaw the entire development workflow.<br>✯ Handled deployment using GitHub and Streamlit Community Cloud.<br>✯ Managed version control and repository structure.<br>✯ Ensured final deployment met project requirements.",
     role: "DevOps & Project Manager / Team Leader",
